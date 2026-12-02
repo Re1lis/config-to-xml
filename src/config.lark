@@ -1,0 +1,24 @@
+start: (declaration | value)*
+declaration: NAME ":" value
+
+?value: HEX -> number
+      | STRING -> string
+      | array
+      | expression
+array: "'(" value* ")"
+expression: "@{" operand+ "}"
+?operand: value
+        | DECIMAL -> number
+        | NAME -> reference
+        | OPERATOR -> operator
+
+HEX: /0[xX][0-9a-fA-F]+(?![a-zA-Z0-9_])/
+DECIMAL: /[0-9]+(?![a-zA-Z0-9_])/
+STRING: /\[\[(?s:.*?)\]\]/
+OPERATOR.1: "+" | "-" | "concat()"
+NAME: /[a-z][a-z0-9_]*/
+
+%import common.WS
+%ignore WS
+%ignore /\*>[^\r\n]*/
+%ignore /\{-(?s:.*?)-\}/
