@@ -21,3 +21,6 @@ dist/
 .vscode/
 *.iml
 
+# Local translator output
+out/
+
